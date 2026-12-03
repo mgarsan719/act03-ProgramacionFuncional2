@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club de Atletismo</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <h1>Club de Atletismo</h1>
+    
+    <section class="panel-controles">
+        <div class="busqueda">
+            <input type="text" id="input-busqueda" placeholder="Buscar atleta por nombre o especialidad...">
+            <button onclick="buscaCategoria(atletas)" id="btn-buscar">Filtrar por categoría</button>
+        </div>
+
+        <div class="acciones">
+            <button onclick="estadisticas(atletas)" id="btn-mayor">Mostrar estadisticas</button>
+            <button onclick="mejor_marca(atletas)" id="btn-mayor">Mejor marca personal</button>
+            <button onclick="atletas_categoria(atletas)" id="btn-menor">Ver por categoría</button>
+            <button onclick="contar_inscritos(atletas)" id="btn-total">Total de atletas</button>
+        </div>
+
+        <div class="acciones">
+            <button onclick="inscribirAtleta(atletas)" id="btn-anadir" class="btn-principal">Inscribir atleta</button>
+            <button onclick="dar_de_baja(atletas)" id="btn-eliminar" class="btn-peligro">Dar de baja</button>
+            <button onclick="limpiar_filtro(atletas)" id="btn-mostrar-todos" class="btn-secundario">Limpiar filtros</button>
+        </div>
+
+        <div class="acciones">
+            <button onclick="eliminar_duplicados(atletas)" id="btn-duplicados" class="btn-secundario">Eliminar duplicados</button>
+            <button onclick="vaciar_tabla(atletas)" id="btn-vaciar" class="btn-peligro">Vaciar tabla</button>
+        </div>
+
+        <span id="msg-estadisticas"></span>
+    </section>
+
+    <table id="tabla-atletas">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Apellidos</th>
+                <th>Categoría</th>
+                <th>Edad</th>
+                <th>Especialidad</th>
+                <th>Dorsal</th>
+                <th>Marca personal (segundos)</th>
+            </tr>
+        </thead>
+        <tbody id="cuerpo-tabla-atletas">
+            <!-- Los atletas se insertarán dinámicamente aquí -->
+        </tbody>
+    </table>
+
+</body>
+</html>
