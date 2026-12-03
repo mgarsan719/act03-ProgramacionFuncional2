@@ -14,25 +14,23 @@
     <section class="panel-controles">
         <div class="busqueda">
             <input type="text" id="input-busqueda" placeholder="Buscar atleta por nombre o especialidad...">
-            <button onclick="buscaCategoria(atletas)" id="btn-buscar">Filtrar por categoría</button>
+            <button onclick="buscaCategoria(listaAtletas)" id="btn-buscar">Filtrar por categoría</button>
         </div>
 
         <div class="acciones">
-            <button onclick="estadisticas(atletas)" id="btn-mayor">Mostrar estadisticas</button>
-            <button onclick="mejor_marca(atletas)" id="btn-mayor">Mejor marca personal</button>
-            <button onclick="atletas_categoria(atletas)" id="btn-menor">Ver por categoría</button>
-            <button onclick="contar_inscritos(atletas)" id="btn-total">Total de atletas</button>
+            <button onclick="estadisticas(listaAtletas)" id="btn-mayor">Mostrar estadisticas</button>
+            <button onclick="mejoraMarcasPersonales(listaAtletas)" id="btn-mayor">Mejorar marcas personales</button>
         </div>
 
         <div class="acciones">
-            <button onclick="inscribirAtleta(atletas)" id="btn-anadir" class="btn-principal">Inscribir atleta</button>
-            <button onclick="dar_de_baja(atletas)" id="btn-eliminar" class="btn-peligro">Dar de baja</button>
-            <button onclick="limpiar_filtro(atletas)" id="btn-mostrar-todos" class="btn-secundario">Limpiar filtros</button>
+            <button onclick="inscribirAtleta(listaAtletas)" id="btn-anadir" class="btn-principal">Inscribir atleta</button>
+            <button onclick="bajaAtleta(listaAtletas)" id="btn-eliminar" class="btn-peligro">Dar de baja</button>
+            <button onclick="limpiar_filtro(listaAtletas)" id="btn-mostrar-todos" class="btn-secundario">Limpiar filtros</button>
         </div>
 
         <div class="acciones">
-            <button onclick="eliminar_duplicados(atletas)" id="btn-duplicados" class="btn-secundario">Eliminar duplicados</button>
-            <button onclick="vaciar_tabla(atletas)" id="btn-vaciar" class="btn-peligro">Vaciar tabla</button>
+            <button onclick="eliminaDuplicados(listaAtletas)" id="btn-duplicados" class="btn-secundario">Eliminar duplicados</button>
+            <button onclick="vaciaRegistro(listaAtletas)" id="btn-vaciar" class="btn-peligro">Vaciar tabla</button>
         </div>
 
         <span id="msg-estadisticas"></span>
@@ -41,7 +39,7 @@
     <table id="tabla-atletas">
         <thead>
             <tr>
-                <th>Nombre</th>
+                <th onclick="ordenarAtletas(listaAtletas)">Nombre</th>
                 <th>Apellidos</th>
                 <th>Categoría</th>
                 <th>Edad</th>
@@ -54,6 +52,8 @@
             <!-- Los atletas se insertarán dinámicamente aquí -->
         </tbody>
     </table>
+    <br>
+    <span id="numeroAtletas"></span>
 
 </body>
 </html>
